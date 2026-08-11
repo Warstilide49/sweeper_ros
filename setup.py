@@ -32,7 +32,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'sweeper = sweeper.sweeper:main'
+            'sweeper = sweeper.sweeper:main',
+            'circular_sweep_publisher = sweeper.circular_sweep_pub:main',
         ],
     },
 )
