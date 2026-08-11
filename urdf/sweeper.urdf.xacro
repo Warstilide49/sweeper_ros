@@ -6,6 +6,10 @@
   <material name="green"><color rgba="0.1 0.9 0.1 1"/></material>
   <material name="dark"><color rgba="0.15 0.15 0.15 1"/></material>
 
+  <!-- Base -->
+  <link name="base_link">
+  </link>
+
   <!-- HANDLE -->
   <!-- link origin (0,0,0) = top of handle (grip end), extends DOWN to z=-1.0 -->
   <link name="handle_link">
@@ -24,6 +28,15 @@
       <inertia ixx="0.03" ixy="0" ixz="0" iyy="0.03" iyz="0" izz="0.0001"/>
     </inertial>
   </link>
+
+  <!--Prismatic joint to handle-->
+  <joint name="handle_prism" type="prismatic">
+    <parent link="base_link"/>
+    <child link="handle_link"/> 
+    <origin xyz="0 0 -0.05" rpy="0 0 0"/>  
+    <axis xyz="1 0 0"/>
+    <limit lower="-3" upper="3" effort="5" velocity="1"/>
+  </joint>
 
   <!--Lower Handle -->
   <link name="lower_handle_link">

@@ -29,6 +29,10 @@ def generate_launch_description():
             package='joint_state_publisher_gui',
             executable='joint_state_publisher_gui',
         ),
+#        Node(
+#            package='sweeper',
+#            executable='circular_sweep_publisher',
+#        ),
         Node(
             package='rviz2',
             executable='rviz2',

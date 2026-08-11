@@ -34,6 +34,8 @@ setup(
         'console_scripts': [
             'sweeper = sweeper.sweeper:main',
             'circular_sweep_publisher = sweeper.circular_sweep_pub:main',
-        ],
+            'circular_sweep_action_server = sweeper.circular_action_server:main',
+            'head_marker_publisher = sweeper.head_marker_publisher:main',
+            ],
     },
 )

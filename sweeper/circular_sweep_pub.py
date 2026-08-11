@@ -17,18 +17,24 @@ class CircularSweepPublisher(Node):
         self.theta = 0.0
         self.dt = 0.02              # 50 Hz publish rate
 
+        self.translation_dist = 2
+        self.translation_period = 4.0
+        self.phi = 0.0
+
         self.timer = self.create_timer(self.dt, self.timer_callback)
 
     def timer_callback(self):
         self.theta += self.angular_speed * self.dt
+        self.phi += (2 * math.pi / self.translation_period) * self.dt
 
         angle_x = self.amplitude * math.cos(self.theta)
         angle_y = self.amplitude * math.sin(self.theta)
+        prism_pos = self.translation_dist / 2.0 * math.sin(self.phi)
 
         msg = JointState()
         msg.header.stamp = self.get_clock().now().to_msg()
-        msg.name = ['u_joint_x', 'u_joint_y']
-        msg.position = [angle_x, angle_y]
+        msg.name = ['u_joint_x', 'u_joint_y', 'handle_prism']
+        msg.position = [angle_x, angle_y, prism_pos]
 
         self.publisher_.publish(msg)
 
